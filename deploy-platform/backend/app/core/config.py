@@ -76,12 +76,6 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_seconds: int = 86400
 
-    # 齐心 MCP 换票。两项都要显式配置才接受换票。
-    # 留空表示未开通：接口直接拒绝，不会猜测试或生产网关。
-    # 不要放进平台设置，避免一份导入的配置把验签公钥指到别的地址。
-    mcp_token_jwks_url: str = ""
-    mcp_token_audience: str = ""
-
     # 凭证密文加密，改了旧凭证解不开。同样不给硬编码默认。
     aes_key: str = ""
 
