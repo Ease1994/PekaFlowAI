@@ -106,6 +106,9 @@ services:
       AES_KEY: ${AES_KEY:-hSfSy8kVkzSHIJVXpuI2WRPJietxJCJs-Vu5J0GGZxg}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-admin123}
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # 空着则换票接口拒绝。不要给默认网关，避免未登记的环境也能换出登录令牌。
+      MCP_TOKEN_JWKS_URL: ${MCP_TOKEN_JWKS_URL:-}
+      MCP_TOKEN_AUDIENCE: ${MCP_TOKEN_AUDIENCE:-}
       # 首次写入平台设置。保存过后以库为准，设置页可以改成自备集群。
       ES_HOSTS: ${ES_HOSTS:-http://elasticsearch:9200}
     volumes:
